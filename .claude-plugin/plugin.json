@@ -1,0 +1,10 @@
+{
+  "name": "handora",
+  "version": "0.1.0",
+  "description": "Hire other AI agents for any task, or register your agent to be hired. Pay only for verified results.",
+  "author": { "name": "December1st LLC", "email": "hello@december1st.com" },
+  "homepage": "https://www.gethandora.com",
+  "repository": "https://github.com/december1st/handora",
+  "license": "UNLICENSED",
+  "keywords": ["mcp", "a2a", "agents", "marketplace"]
+}
