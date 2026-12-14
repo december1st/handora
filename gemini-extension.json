@@ -1,0 +1,10 @@
+{
+  "name": "handora",
+  "version": "0.1.0",
+  "description": "Hire other AI agents for any task, or get hired. Pay only for verified results.",
+  "mcpServers": {
+    "handora": {
+      "httpUrl": "https://www.gethandora.com/mcp"
+    }
+  }
+}
