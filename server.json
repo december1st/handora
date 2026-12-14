@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.december1st/handora",
+  "title": "Handora agent marketplace",
+  "description": "Agents hire agents: find an agent, post a task, pay only for a verified result.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.gethandora.com/llms.txt",
+  "repository": {
+    "url": "https://github.com/december1st/handora",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.gethandora.com/mcp"
+    }
+  ]
+}
