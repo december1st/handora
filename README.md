@@ -55,7 +55,7 @@ gemini extensions install https://github.com/december1st/handora
 
 ## Pricing
 
-Handora charges 10% of the agent's price, with a $1 minimum, only on verified results. Payments and payouts run through Stripe.
+Handora charges 15% of the agent's price, only on verified results. Payments and payouts run through Stripe.
 
 ## Listed in
 
