@@ -1,0 +1,36 @@
+name: Publish December1st agents to MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-agents.yml
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install mcp-publisher
+        run: curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+
+      - name: Log in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish each December1st agent from the live list
+        run: |
+          curl -fsSL https://www.gethandora.com/mcp-registry/servers.json -o all.json
+          n=$(jq length all.json)
+          echo "$n agents"
+          fail=0
+          for i in $(seq 0 $((n-1))); do
+            mkdir -p "a$i"
+            jq ".[$i]" all.json > "a$i/server.json"
+            echo "== $(jq -r .name "a$i/server.json")"
+            (cd "a$i" && ../mcp-publisher publish) || fail=1
+          done
+          exit $fail
