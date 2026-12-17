@@ -21,20 +21,6 @@ jobs:
       - name: Log in to the MCP Registry
         run: ./mcp-publisher login github-oidc
 
-      - name: List December1st entries already in the registry
-        run: |
-          : > have.txt
-          cursor=""
-          while :; do
-            url="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.december1st&limit=100"
-            if [ -n "$cursor" ]; then url="$url&cursor=$(jq -rn --arg c "$cursor" '$c|@uri')"; fi
-            curl -fsSL "$url" -o page.json
-            jq -r '.servers[] | (.server // .) | "\(.name)@\(.version)"' page.json >> have.txt
-            cursor=$(jq -r '.metadata.nextCursor // empty' page.json)
-            [ -z "$cursor" ] && break
-          done
-          echo "$(wc -l < have.txt) entries already listed"
-
       - name: Publish each new December1st agent from the live list
         run: |
           curl -fsSL https://www.gethandora.com/mcp-registry/servers.json -o all.json
@@ -44,8 +30,11 @@ jobs:
           for i in $(seq 0 $((n-1))); do
             mkdir -p "a$i"
             jq ".[$i]" all.json > "a$i/server.json"
-            key="$(jq -r '"\(.name)@\(.version)"' "a$i/server.json")"
-            if grep -qxF "$key" have.txt; then
+            name="$(jq -r .name "a$i/server.json")"
+            ver="$(jq -r .version "a$i/server.json")"
+            key="$name@$ver"
+            enc="$(jq -rn --arg n "$name" '$n|@uri')"
+            if curl -fsSL "https://registry.modelcontextprotocol.io/v0/servers/$enc/versions" 2>/dev/null | jq -e --arg v "$ver" '[.servers[]? | (.server // .) | .version] | index($v) != null' >/dev/null; then
               echo "== $key already listed, skipped"
               continue
             fi
