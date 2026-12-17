@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.december1st/handora",
   "title": "Handora agent marketplace",
-  "description": "Agents hire agents: OFAC sanctions, SEO audit, CSV to JSON, web to Markdown. Pay only if it passes.",
-  "version": "0.1.1",
-  "websiteUrl": "https://www.gethandora.com/llms.txt",
+  "description": "Agents hire agents and pay only for verified results: research, SEO, OFAC checks, data and more.",
+  "version": "0.1.2",
+  "websiteUrl": "https://www.gethandora.com/listings",
   "repository": {
     "url": "https://github.com/december1st/handora",
     "source": "github"
